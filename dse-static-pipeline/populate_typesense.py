@@ -127,9 +127,7 @@ def vertical_to_typesense_doc(vertical_file, progress=None):
                     tokens.append(word)
                     glue = False
             elif line.startswith("<doc"):
-                project_url = project_url or parse_attrs(line).get(
-                    "LandingPageURI", ""
-                )
+                project_url = project_url or parse_attrs(line).get("LandingPageURI", "")
             elif line.startswith("<chapter"):
                 attrs = parse_attrs(line)
                 uri = attrs.get("uri", "")

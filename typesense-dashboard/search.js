@@ -1,4 +1,4 @@
-const TYPESENSE_SEARCH_KEY = "yyUB33chBqZDfJzNvcUTFueU3zpH4NW0";
+const TYPESENSE_SEARCH_KEY = "Ltg49B7PV9efxjhxKYf8ILBufUeoDwER";
 const TYPESENSE_SERVER = {
   apiKey: TYPESENSE_SEARCH_KEY,
   nodes: [{ host: "localhost", port: 8108, protocol: "http" }],

@@ -1,0 +1,1 @@
+const TYPESENSE_SEARCH_KEY = "yyUB33chBqZDfJzNvcUTFueU3zpH4NW0";

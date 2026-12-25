@@ -11,7 +11,7 @@ It uses github actions to run a following workflow:
   build the `corpora-resources` section of the
   [mquery-sru's config file](https://github.com/czcorpus/mquery-sru/blob/main/config-reference.md)
   upon its container startup.
-* Build the docker image and push it to the docker hub. 
+* Build the docker image and push it to the docker hub.
 
 The deployment is available under [https://fcs.acdh.oeaw.ac.at/](https://fcs.acdh.oeaw.ac.at/) e.g.
 
@@ -69,3 +69,25 @@ To make it pick it up:
   If not (e.g. because no changes to the `CORPLIST` env var were made), then run it manually.
 * Redeploy the [noske-fcs/corpus-search-prod](https://rancher.acdh-dev.oeaw.ac.at/dashboard/c/c-m-6hwgqq2g/explorer/apps.deployment/noske-fcs/corpus-search-prod#pods)
   workflow (unfortunatelly when it's done automatically from the Github Workflow, the new image is not pulled).
+
+## Typesense
+
+`dse-static-pipeline/populate_typesense.py` indexes the vertical files (`dse-static-pipeline/data/*.vrt`)
+into the Typesense collection `united_corpora`, with **one document per sentence** (`<s>`).
+Project metadata (title, landing page) is read from the matching `*.yml` files; chapter URL, title and
+language from the `<chapter>` attributes. Tokens are joined by whitespace, except after a `<g/>` marker.
+See `dse-static-pipeline/example_ts_doc.py` for a sample document.
+
+Connection settings (`TYPESENSE_HOST`, `TYPESENSE_API_KEY`, …) are set at the top of the script.
+Run it from the repository root:
+
+```shell
+# recreate the collection and index all verticals
+uv run dse-static-pipeline/populate_typesense.py
+
+# (re)index only selected verticals; other projects in the collection stay untouched
+uv run dse-static-pipeline/populate_typesense.py amp hsa
+
+# list available vertical ids
+uv run dse-static-pipeline/populate_typesense.py --help
+```

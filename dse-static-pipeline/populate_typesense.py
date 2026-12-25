@@ -39,12 +39,12 @@ current_schema = {
     },
     "fields": [
         {"name": "project_id", "type": "string", "sort": True},
-        {"name": "project_title", "type": "string", "sort": True},
+        {"name": "project_title", "type": "string", "sort": True, "facet": True},
         {"name": "project_url", "type": "string", "sort": True},
         {"name": "doc_id", "type": "string", "sort": True},
         {"name": "doc_url", "type": "string", "sort": True},
-        {"name": "doc_title", "type": "string", "sort": True},
-        {"name": "doc_lang", "type": "string"},
+        {"name": "doc_title", "type": "string", "sort": True, "facet": True},
+        {"name": "doc_lang", "type": "string", "facet": True},
         {"name": "doc_text", "type": "string"},
         {
             "name": "embedding",
@@ -92,7 +92,9 @@ def chapter_doc_id(uri, seen):
     stem, ext = os.path.splitext(path.split("/")[-1])
     # some uris end in generic segments (e.g. .../o:hsa.letter.2452/TEI_SOURCE)
     if not stem or not ext or stem in seen:
-        stem = re.sub(r"[^\w.:-]+", "_", path.strip("/"))
+        stem = re.sub(r"[^\w.-]+", "_", path.strip("/"))
+    # ":" breaks typesense's vector_query `id:` lookup
+    stem = stem.replace(":", "_")
     seen.add(stem)
     return stem
 

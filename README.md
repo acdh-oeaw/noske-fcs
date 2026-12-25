@@ -91,3 +91,12 @@ uv run dse-static-pipeline/populate_typesense.py amp hsa
 # list available vertical ids
 uv run dse-static-pipeline/populate_typesense.py --help
 ```
+
+### Typesense-Search-Page
+
+```shell
+cd typesense-dashboard
+uv run -m http.server
+```
+
+go to <http://0.0.0.0:8000/>
